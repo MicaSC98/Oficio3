@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+<defs>
+ <pattern id="grid" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="76" height="76" fill="#ca5931" stroke="#eb9160" stroke-width="3"/></pattern>
+ <filter id="paper"><feTurbulence baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#grid)" d="M0 480C14 315 92 359 128 210S285 0 420 0H600V480Z"/>
+<ellipse cx="345" cy="415" rx="205" ry="31" fill="#923c24"/>
+<g transform="rotate(-10 337 268)" stroke="#392e21" stroke-width="7" stroke-linejoin="round">
+<rect x="157" y="156" width="366" height="230" rx="32" fill="#453e27"/>
+<rect x="191" y="131" width="56" height="34" rx="9" fill="#ffb448"/>
+<path fill="#f8e9d7" d="M180 152H286L310 105H402L426 152H483Q511 152 511 180V344Q511 370 483 370H180Q151 370 151 344V180Q151 152 180 152Z"/>
+<path fill="#c6acd1" d="M151 212H511V331H151Z"/>
+<rect x="327" y="126" width="56" height="25" rx="6" fill="#453e27"/>
+<circle cx="355" cy="266" r="104" fill="#ffbe58"/>
+<circle cx="355" cy="266" r="84" fill="#f9e8d5"/>
+<circle cx="355" cy="266" r="67" fill="#383921"/>
+<circle cx="355" cy="266" r="43" fill="#716187"/>
+<circle cx="333" cy="244" r="17" fill="#fff3dc" stroke="none"/>
+<circle cx="196" cy="183" r="10" fill="#c94922"/>
+</g>
+<path fill="#ffda77" d="M187 29Q190 87 240 90Q191 95 187 150Q181 95 135 90Q182 86 187 29M533 280Q539 333 581 337Q539 341 533 391Q529 340 487 337Q530 333 533 280"/>
+<rect width="600" height="480" filter="url(#paper)" opacity=".1"/>
+</svg>

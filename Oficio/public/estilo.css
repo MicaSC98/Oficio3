@@ -1,0 +1,65 @@
+/* Colores compartidos por el catálogo, los perfiles y los formularios. */
+:root { --papel:#fbecdb; --tinta:#39371e; --arcilla:#ac3e17; --lila:#d9c7dd; --borde:#e4cfb9 }
+* { box-sizing:border-box }
+body { margin:auto; max-width:1360px; padding:0 5%; background:var(--papel); color:var(--tinta); font:16px/1.5 "Segoe UI",sans-serif }
+a,summary { text-decoration:none; color:var(--arcilla); cursor:pointer; font-weight:650 }
+a:hover,summary:hover { color:#6b437d }
+:focus-visible { outline:3px solid #79508e; outline-offset:4px }
+nav,footer,.banda,.fila,#avisos div { display:flex; flex-wrap:wrap; align-items:center; gap:16px }
+nav { padding:24px 0; margin-bottom:16px }
+nav a,footer,.banda,small { font-size:13px; letter-spacing:1px; text-transform:uppercase; font-weight:700 }
+nav a,.banda a { color:var(--tinta) }
+.logo,h1,h2 { font-family:"Cooper Black",Georgia,serif; font-weight:900; line-height:1.03; letter-spacing:-.045em }
+.logo { font-size:46px; margin-right:auto; text-transform:none }
+.logo:after { content:"."; color:#9b75ac }
+h1 { font-size:clamp(38px,5.2vw,74px); margin:20px 0; overflow-wrap:anywhere }
+h2 { font-size:32px; margin:12px 0 20px }
+small { color:var(--arcilla) }
+header { background:var(--lila); padding:5%; border-radius:30px; margin-bottom:40px; overflow-wrap:anywhere }
+.portada { display:grid; grid-template-columns:1fr 1fr; align-items:center; background:none; padding:0; margin:0; border-radius:0 }
+.portada>div:first-child { padding:28px 0 42px }
+.portada p { font-size:18px; margin:0 0 28px }
+.arte { align-self:stretch; background:url('/camara.svg') right bottom/contain no-repeat; aspect-ratio:5/4; width:100%; max-height:100% }
+.banda { justify-content:center; gap:0; padding:22px 0; background:var(--lila); margin-bottom:44px }
+.banda a { padding:0 5% }
+.banda a+a { border-left:1px solid #988099 }
+#catalogo { scroll-margin:24px; font-size:clamp(30px,4vw,46px) }
+section { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); gap:22px }
+article { background:#fff6eb; padding:24px; border-radius:24px; border:1px solid var(--borde); margin-bottom:18px; overflow-wrap:anywhere; min-width:0 }
+article:target { outline:3px solid #a181af; scroll-margin:20px }
+article img { display:block; width:100%; aspect-ratio:1.45; max-height:460px; object-fit:contain; background:#f3e2d1; border-radius:18px; margin-bottom:20px; cursor:zoom-in }
+article h2 { margin-top:18px }
+.centro { max-width:620px; margin:auto }
+strong { display:block; margin:18px 0 }
+input,textarea { font:inherit; background:#fffcf6; color:inherit; width:100%; border:1px solid #c2a995; padding:13px 16px; border-radius:14px; margin:7px 0 20px }
+textarea { min-height:110px; resize:vertical }
+.fila { gap:10px; max-width:470px }
+.fila input { flex:1; min-width:165px; margin:0; border-radius:40px }
+label { font-weight:600 }
+label input,label textarea { font-weight:400 }
+/* El borde permanece en su lugar al pasar el cursor y al presionar. */
+button,.boton,summary,input::file-selector-button { display:inline-block; font:650 15px/1.3 "Segoe UI",sans-serif; text-transform:none; letter-spacing:0; color:var(--arcilla); background:transparent; border:2px solid #d46625; border-radius:99px; padding:11px 22px; cursor:pointer; transition:background .15s,color .15s,transform .15s }
+button:hover,.boton:hover,summary:hover,input::file-selector-button:hover { background:#ffe4b8; color:#963710 }
+button:active,.boton:active,summary:active { background:#ffdaa0; border-color:transparent; transform:translateY(2px) }
+button:disabled { opacity:.45; cursor:not-allowed; background:transparent }
+input::file-selector-button { padding:7px 12px; margin-right:12px }
+summary { list-style:none }
+details[open] summary { margin-bottom:14px }
+.simple { border-color:transparent }
+.volver { display:inline-block; margin:0 20px 20px 0 }
+.aviso,#avisos div { background:#ffe3bb; padding:14px 18px; border-radius:18px; margin:0 0 16px }
+#avisos { max-height:200px; overflow:auto }
+#avisos div { justify-content:space-between; overflow-wrap:anywhere; background:#ecdef0 }
+footer { justify-content:space-between; margin-top:60px; border-top:1px solid var(--borde); padding:28px 0 }
+@media(max-width:760px){
+ nav { gap:8px 14px; padding:15px 0 }
+ nav a { font-size:11px }
+ .logo { font-size:36px }
+ .portada { grid-template-columns:1fr }
+ .portada>div:first-child { padding:8px 0 16px }
+ .portada h1 { font-size:clamp(38px,10vw,60px) }
+ .arte { max-height:240px }
+ .banda a { font-size:11px; padding:0 3%; letter-spacing:0 }
+ button,.boton,summary { padding:10px 15px }
+ article { padding:16px }
+}
