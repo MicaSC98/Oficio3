@@ -1,62 +1,37 @@
-# Oficio · Guía para los tres integrantes
-
-## Cómo abrir el proyecto
-
-1. Descompriman el ZIP completo. Usen Windows con PHP 8.5 y las extensiones pdo_sqlite, fileinfo y mbstring habilitadas. El iniciador busca PHP en C:\xampp\php y luego en el PATH.
-2. Dentro de Oficio hagan doble clic en iniciar.bat. Mantengan esa ventana abierta y entren a http://127.0.0.1:8765 en el navegador. Para cerrar usen Ctrl+C.
-3. Ya están incluidas las dependencias y la base vacía. No hace falta iniciar Apache ni MySQL. Si usan una terminal desde Oficio, el comando equivalente es php -d display_errors=0 -d upload_max_filesize=20M -d post_max_size=24M -S 127.0.0.1:8765 -t public.
-4. Usen datos ficticios. Es una copia para demostración local con su propia configuración .env. No la publiquen en internet. Cada copia del ZIP tiene su propia base.
-
-## Ensayo de la presentación
-
-- Integrante 1 abre una ventana normal, crea la cuenta de Julia y explica el propósito, el registro y la sesión.
-- Integrante 2 publica como Julia «Diseño de portadas», detalla la entrega, pone 35000 y adjunta un JPG o PNG propio de hasta 20 MB. Explica la relación entre usuario y servicio.
-- Integrante 3 abre una ventana privada, crea otra cuenta como Tomás, busca «portadas» y solicita el servicio. Muestra el estado pendiente. Julia abre Solicitudes y acepta. Tomás actualiza para ver la respuesta y el correo.
-- Repitan con otro pedido y rechácenlo. Después roten los papeles hasta que cada integrante pueda explicar todo el circuito.
-
-## Dónde mirar el código
-
-Abran la carpeta Oficio en el editor. Empiecen por routes/web.php. Las rutas GET muestran pantallas y las POST procesan formularios. Los controladores están en app/Http/Controllers y las vistas en resources/views. Las tablas se crean en database/migrations. No necesitan estudiar vendor, que contiene las bibliotecas.
-
-Para seguir el botón de solicitud lean inicio.blade.php, la ruta /pedir/{id}, la función pedir de SolicitudController y finalmente panel.blade.php. Si el servicio tiene id 7 y el cliente id 4, el formulario envía el mensaje a /pedir/7. El servidor obtiene el 4 de la sesión y guarda la solicitud. SQLite completa el estado y la fecha.
-
-## Preguntas de defensa
-
-**¿Por qué no guardan un rol fijo?** La misma persona puede ofrecer diseño y contratar fotografía. prestador_id y cliente_id indican qué hace en cada caso.
-
-**¿Qué diferencia hay entre registrarse y entrar?** El registro crea una fila en users. Al entrar se comprueban las credenciales y se inicia una sesión. El modelo User guarda un hash de la contraseña.
-
-**¿Qué hace @csrf?** Agrega al formulario un token que Laravel compara con la sesión para proteger las acciones frente a solicitudes falsificadas.
-
-**¿Por qué controlar el permiso en el servidor?** Ocultar el botón solo cambia la pantalla. responder vuelve a comprobar la identidad del prestador. Un intento ajeno recibe un error 403.
-
-**¿Qué hace JOIN?** Combina filas relacionadas. En el panel se consulta users dos veces con nombres distintos para obtener los datos del cliente y del profesional.
-
-**¿Qué pasa si aceptan dos veces?** El UPDATE solo modifica una fila pendiente. Si ya recibió respuesta, conserva la primera.
-
-**¿Dónde se guarda el trabajo?** La imagen va a public/trabajos y su nombre queda en servicios. Para trasladar datos nuevos hay que conservar tanto esa carpeta como database/database.sqlite.
-
-**¿Qué mejorarían?** Agregar varias imágenes por servicio, filtros por categoría y valoraciones de clientes con solicitudes aceptadas.
-
-## Avisos y navegación
-
-Con la sesión abierta, public/avisos.js consulta GET /avisos cada cinco segundos. La función avisosPendientes de SolicitudController filtra por cuenta y estado. El campo aviso_leido indica si el destinatario ya marcó la novedad como leída. Al responder se vuelve a poner en falso porque el destinatario ahora es el cliente. Así alcanza con un campo por solicitud.
-
-Prueben con dos ventanas. Dejen el catálogo abierto como Julia mientras Tomás solicita el servicio. Al aparecer el aviso, hagan clic en su título para abrir el pedido. Respondan y miren la ventana de Tomás. Repitan con rechazo. Marcar como leída oculta el aviso sin cambiar el pedido.
-
-Volver al catálogo recupera la búsqueda guardada en la sesión. Cancelar cierra el formulario antes de enviarlo. Volver no deshace acciones confirmadas.
-
-## Perfiles y pedidos repetidos
-
-En Mi perfil cada integrante puede editar su presentación pública. Desde el catálogo se abre el perfil del autor. En Solicitudes, el enlace muestra a la otra persona y permite volver al pedido. El perfil incluye el nombre, la fecha de alta y los servicios publicados. Los correos de la cuenta solo se muestran a las partes en el panel después de aceptar.
-
-Para la defensa, prueben solicitar dos veces el mismo servicio. La vista inicio muestra «Servicio ya solicitado» y el estado. SQLite aplica un índice único parcial sobre cliente_id y servicio_id para solicitudes pendientes o aceptadas. Si dos envíos llegan juntos, insertOrIgnore evita duplicar el pedido. Un rechazo conserva el historial y habilita otro intento. Otros clientes pueden contratar el mismo servicio.
-
-La copia nueva ya está migrada. Si actualizan una instalación anterior con datos, hagan una copia de seguridad, conserven su .env, database/database.sqlite y public/trabajos, y ejecuten php artisan migrate desde la carpeta actualizada. Si ya hay pedidos activos duplicados, deben revisar esos registros antes de crear el índice.
-
-
-## Fotos y diseño
-
-Abrir con iniciar.bat para habilitar hasta 20 MB por imagen JPG, PNG o WebP. PHP admite un formulario de 24 MB para dejar lugar al texto y Laravel valida el archivo en kilobytes (20480). No se recomprime la imagen. Un clic sobre la foto abre el original en otra pestaña. Las fotos grandes pueden hacer más lenta la carga del catálogo.
-
-Los colores se definen al principio de public/estilo.css. Los estados :hover, :active y :disabled controlan cómo cambia el botón con el cursor, al presionar y al deshabilitarlo.
+<!doctype html><html lang="es"><meta charset="utf-8">
+<title>Oficio | Análisis y diseño</title>
+<style>
+body{font:16px/1.45 system-ui;color:#183c34;max-width:830px;margin:4% auto;padding:0 4%}h1{font:54px Georgia;margin:12px 0}h2{margin:24px 0 8px;font-size:22px}small{letter-spacing:2px}table{border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #bcd0c3;text-align:left;vertical-align:top}th,aside{background:#e8f5dc}aside{padding:16px;margin:16px 0}p{margin:8px 0} @media print{body{font-size:11pt;margin:0}section{break-before:page}}
+</style>
+<small>TRABAJO FINAL · ANÁLISIS Y DISEÑO</small>
+<h1>Oficio</h1>
+<p>Plataforma de servicios freelance y portafolios digitales</p>
+<p contenteditable="true">Integrantes ______________________________________________</p>
+<h2>1. Tema y propósito</h2>
+<p>Oficio conecta a profesionales independientes con personas que necesitan un trabajo creativo o digital. Quien ofrece un servicio puede mostrar un trabajo anterior, explicar qué incluye su propuesta y fijar un precio. Quien busca contratar puede comparar ejemplos y enviar un pedido concreto.</p>
+<aside><b>Ejemplo de uso</b><br>Julia publica «Diseño de portadas» por $35.000 y sube una portada que diseñó. Tomás encuentra la publicación buscando «portadas» y pide una para su primer disco. Julia acepta desde su panel. Ambos ven la confirmación y el correo de la otra persona para coordinar la entrega.</aside>
+<h2>2. Usuarios y operaciones</h2>
+<table><tr><th>Usuario</th><th>¿Qué puede hacer?</th></tr>
+<tr><td>Visitante</td><td>Explorar el catálogo, buscar por título, consultar muestras, precios y descripciones, registrarse e iniciar sesión.</td></tr>
+<tr><td>Freelancer</td><td>Publicar un servicio con una imagen, consultar pedidos recibidos y aceptar o rechazar los pendientes.</td></tr>
+<tr><td>Cliente</td><td>Solicitar un servicio de otra persona, explicar su necesidad y consultar la respuesta en su panel.</td></tr></table>
+<p>Una cuenta puede cumplir ambas funciones. Julia también podría contratar a Tomás. El sistema determina el papel de cada persona según su participación en cada operación.</p>
+<h2>3. Reglas de contratación</h2>
+<p>Cada persona tiene un perfil público con presentación y servicios. Cada cliente puede tener una sola solicitud pendiente o aceptada por servicio. SQLite lo garantiza mediante un índice único parcial. Un rechazo permite volver a solicitar. La solicitud nace pendiente. Solo el autor del servicio puede responderla una vez. La aceptación registra el acuerdo y habilita el intercambio de correos. El rechazo cierra el pedido. Un usuario no puede contratar su propio servicio.</p>
+<p>El autor recibe un aviso interno al llegar un pedido y el cliente cuando obtiene una respuesta. El aviso enlaza al pedido y se puede marcar como leído.</p><p>El alcance termina en la respuesta. El pago, la entrega y las revisiones se coordinan fuera de la plataforma. Cada publicación muestra un trabajo de ejemplo.</p>
+<section><small>OFICIO · DISEÑO TÉCNICO</small>
+<h2>4. Modelo de datos</h2>
+<p>Una clave primaria (PK) identifica una fila. Una clave foránea (FK) apunta a una fila de otra tabla. El diagrama muestra las tres relaciones del negocio.</p>
+<aside><b>Usuario</b> 1 ─── publica ─── 0..N <b>Servicios</b><br>
+<b>Usuario</b> 1 ─── envía ───── 0..N <b>Solicitudes</b><br>
+<b>Servicio</b> 1 ─── recibe ──── 0..N <b>Solicitudes</b></aside>
+<table><tr><th>Entidad</th><th>Atributos y restricciones</th></tr>
+<tr><td>users<br>Usuarios</td><td><b>id</b> (PK), name (nombre), presentacion (texto público opcional), email (único), password (hash). Laravel agrega email_verified_at, remember_token, created_at y updated_at para verificación, sesión y fechas.</td></tr>
+<tr><td>servicios</td><td><b>id</b> (PK), prestador_id (FK a users.id), titulo, descripcion, precio (entero positivo en ARS), imagen (nombre del archivo).</td></tr>
+<tr><td>solicitudes</td><td><b>id</b> (PK), servicio_id (FK a servicios.id), cliente_id (FK a users.id), mensaje, estado (pendiente, aceptada o rechazada), fecha (fecha y hora de creación), aviso_leido (booleano).</td></tr></table>
+<p>Un usuario puede publicar cero o muchos servicios. Cada servicio tiene un solo autor. Cada solicitud vincula a un cliente con un servicio. Para saber quién debe responder se consulta el prestador del servicio. Así evitamos repetir ese dato en la solicitud.</p>
+<p>Laravel también crea tablas auxiliares para sesiones, caché, tareas, recuperación de contraseñas y migraciones.</p>
+<h2>5. Motor elegido</h2>
+<p>Elegimos SQLite porque guarda los datos en un archivo, admite claves foráneas y permite ejecutar la demostración en varias computadoras sin configurar un servidor de base de datos. Es adecuado para el volumen de una práctica académica. Si creciera la cantidad de escrituras simultáneas, evaluaríamos PostgreSQL.</p>
+<h2>6. Organización del código</h2>
+<p>Laravel recibe la URL en routes/web.php. El controlador valida el pedido, consulta o modifica SQLite y devuelve una vista Blade o redirige. Usamos el modelo User para las cuentas y el constructor de consultas de Laravel para trabajar con servicios y solicitudes. Las imágenes quedan en public/trabajos.</p></section></html>
