@@ -20,7 +20,7 @@
 </nav>
 <main>
     @if(!request()->is('/'))
-        <a class="volver" href="{{ session('catalogo', '/') }}">← Volver al catálogo</a>
+        <a class="volver" href="{{ session('catalogo', '/') }}"> Volver al catálogo</a>
     @elseif(request()->filled('buscar'))
         <a class="volver" href="/">← Ver todos los servicios</a>
     @endif
