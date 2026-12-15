@@ -1,12 +1,8 @@
-<!doctype html><html lang="es"><meta charset="utf-8">
-<title>Oficio | Análisis y diseño</title>
-<style>
-body{font:16px/1.45 system-ui;color:#183c34;max-width:830px;margin:4% auto;padding:0 4%}h1{font:54px Georgia;margin:12px 0}h2{margin:24px 0 8px;font-size:22px}small{letter-spacing:2px}table{border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #bcd0c3;text-align:left;vertical-align:top}th,aside{background:#e8f5dc}aside{padding:16px;margin:16px 0}p{margin:8px 0} @media print{body{font-size:11pt;margin:0}section{break-before:page}}
-</style>
+
 <small>TRABAJO FINAL · ANÁLISIS Y DISEÑO</small>
 <h1>Oficio</h1>
 <p>Plataforma de servicios freelance y portafolios digitales</p>
-<p contenteditable="true">Integrantes ______________________________________________</p>
+<p contenteditable="true">Integrantes Leandro Lasala - Fatima Funes - Carollo Micaela/p>
 <h2>1. Tema y propósito</h2>
 <p>Oficio conecta a profesionales independientes con personas que necesitan un trabajo creativo o digital. Quien ofrece un servicio puede mostrar un trabajo anterior, explicar qué incluye su propuesta y fijar un precio. Quien busca contratar puede comparar ejemplos y enviar un pedido concreto.</p>
 <aside><b>Ejemplo de uso</b><br>Julia publica «Diseño de portadas» por $35.000 y sube una portada que diseñó. Tomás encuentra la publicación buscando «portadas» y pide una para su primer disco. Julia acepta desde su panel. Ambos ven la confirmación y el correo de la otra persona para coordinar la entrega.</aside>
@@ -32,6 +28,6 @@ body{font:16px/1.45 system-ui;color:#183c34;max-width:830px;margin:4% auto;paddi
 <p>Un usuario puede publicar cero o muchos servicios. Cada servicio tiene un solo autor. Cada solicitud vincula a un cliente con un servicio. Para saber quién debe responder se consulta el prestador del servicio. Así evitamos repetir ese dato en la solicitud.</p>
 <p>Laravel también crea tablas auxiliares para sesiones, caché, tareas, recuperación de contraseñas y migraciones.</p>
 <h2>5. Motor elegido</h2>
-<p>Elegimos SQLite porque guarda los datos en un archivo, admite claves foráneas y permite ejecutar la demostración en varias computadoras sin configurar un servidor de base de datos. Es adecuado para el volumen de una práctica académica. Si creciera la cantidad de escrituras simultáneas, evaluaríamos PostgreSQL.</p>
+<p>Elegimos SQLite porque guarda los datos en un archivo, admite claves foráneas y permite ejecutar la demostración en varias computadoras sin configurar un servidor de base de datos.</p>
 <h2>6. Organización del código</h2>
 <p>Laravel recibe la URL en routes/web.php. El controlador valida el pedido, consulta o modifica SQLite y devuelve una vista Blade o redirige. Usamos el modelo User para las cuentas y el constructor de consultas de Laravel para trabajar con servicios y solicitudes. Las imágenes quedan en public/trabajos.</p></section></html>
